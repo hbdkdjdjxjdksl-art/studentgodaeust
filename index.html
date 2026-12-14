@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твоё предсказание на 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 20%, #3a1670, #120630 70%);
+    font-family: system-ui, sans-serif; color: #f0eaff;
+    padding: 16px; overflow: hidden;
+  }
+
+  /* --- Звёздный фон --- */
+  .stars, .stars2, .stars3 {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .stars {
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #e6d9ff, transparent),
+      radial-gradient(1px 1px at 40px 70px, #d4c2ff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 40px, #e6d9ff, transparent),
+      radial-gradient(1px 1px at 130px 80px, #cbb8ff, transparent),
+      radial-gradient(1.5px 1.5px at 160px 120px, #e6d9ff, transparent),
+      radial-gradient(1px 1px at 200px 50px, #d4c2ff, transparent),
+      radial-gradient(1.5px 1.5px at 240px 140px, #e6d9ff, transparent),
+      radial-gradient(1px 1px at 280px 20px, #cbb8ff, transparent);
+    background-repeat: repeat;
+    background-size: 300px 180px;
+    opacity: .85;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .stars2 {
+    background-image:
+      radial-gradient(1px 1px at 10px 10px, #c9b6ff, transparent),
+      radial-gradient(1.5px 1.5px at 60px 90px, #d9c9ff, transparent),
+      radial-gradient(1px 1px at 110px 30px, #c9b6ff, transparent),
+      radial-gradient(1.5px 1.5px at 170px 110px, #d9c9ff, transparent),
+      radial-gradient(1px 1px at 220px 60px, #c9b6ff, transparent),
+      radial-gradient(1.5px 1.5px at 270px 130px, #d9c9ff, transparent);
+    background-repeat: repeat;
+    background-size: 320px 160px;
+    opacity: .65;
+    animation: twinkle 6s ease-in-out infinite alternate-reverse;
+  }
+  .stars3 {
+    background-image:
+      radial-gradient(1px 1px at 30px 20px, #bca6ff, transparent),
+      radial-gradient(1px 1px at 80px 60px, #bca6ff, transparent),
+      radial-gradient(1px 1px at 140px 100px, #bca6ff, transparent),
+      radial-gradient(1px 1px at 200px 40px, #bca6ff, transparent),
+      radial-gradient(1px 1px at 260px 90px, #bca6ff, transparent);
+    background-repeat: repeat;
+    background-size: 280px 140px;
+    opacity: .55;
+    animation: twinkle 8s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: .35; }
+    to   { opacity: .95; }
+  }
+
+  /* --- Метеоры --- */
+  .meteor {
+    position: fixed;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow:
+      10px -7px 4px rgba(230, 220, 255, .9),
+      20px -14px 6px rgba(200, 170, 255, .6),
+      34px -24px 8px rgba(200, 170, 255, .35),
+      50px -35px 10px rgba(200, 170, 255, .15);
+    filter: drop-shadow(0 0 6px rgba(220, 200, 255, .9));
+    pointer-events: none;
+    z-index: 0;
+    animation-name: meteor-fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  @keyframes meteor-fall {
+    0%   { opacity: 0; transform: translate(0, 0); }
+    12%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-350px, 250px); }
+  }
+
+  /* --- Контент поверх звёзд --- */
+  .content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: .06em;
+    margin: 0 0 28px; text-align: center;
+    color: #e9dcff;
+    text-shadow: 0 0 22px rgba(170,120,255,.75);
+  }
+
+  /* --- Обёртка для тряски (чтобы не конфликтовать с пульсацией) --- */
+  .ball-wrap {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ball-wrap.shake { animation: shake .8s ease-in-out; }
+  @keyframes shake {
+    0%,100% { transform: translate(0,0) rotate(0); }
+    25% { transform: translate(-5px,2px) rotate(-4deg); }
+    50% { transform: translate(5px,-2px) rotate(4deg); }
+    75% { transform: translate(-4px,-1px) rotate(-3deg); }
+  }
+
+  /* --- Шар с пульсирующим свечением --- */
+  .ball {
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8b6cff, #2a1260 70%);
+    box-shadow: 0 0 70px rgba(150,100,255,.7),
+                inset -20px -30px 60px rgba(0,0,0,.55),
+                inset 20px 20px 60px rgba(190,160,255,.3);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; transition: transform .15s;
+    animation: glow-pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 70px rgba(150,100,255,.7),
+                  inset -20px -30px 60px rgba(0,0,0,.55),
+                  inset 20px 20px 60px rgba(190,160,255,.3);
+    }
+    50% {
+      box-shadow: 0 0 95px rgba(170,120,255,.85),
+                  inset -20px -30px 60px rgba(0,0,0,.55),
+                  inset 20px 20px 60px rgba(210,180,255,.45);
+    }
+  }
+  .ball:active { transform: scale(.97); }
+
+  /* --- Окно шара + плавное появление текста --- */
+  .window {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #f6f0ff, #b9a8ff);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 14px;
+    color: #241060; font-weight: 600; font-size: .78rem; line-height: 1.25;
+    overflow: hidden;
+  }
+  .window.reveal {
+    animation: reveal .45s ease-out;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: scale(.85); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .hint {
+    margin-top: 28px; font-size: .85rem; opacity: .7;
+    color: #cbb8ff; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <!-- Звёздный фон -->
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <!-- Контент -->
+  <div class="content">
+    <h1>ТВОЁ ПРЕДСКАЗАНИЕ НА 2027</h1>
+    <div class="ball-wrap" id="ballWrap">
+      <div class="ball" id="ball">
+        <div class="window" id="answer">Нажми, чтобы узнать судьбу</div>
+      </div>
+    </div>
+    <p class="hint">Коснись шара 👆</p>
+  </div>
+
+<script>
+const predictions = [
+  "В новом году тебя ждёт приятная новость, которая придаст сил на весь квартал",
+  "Одна встреча превратится в полезное знакомство",
+  "Твой проект в новом году заметят те, от кого зависит его будущее",
+  "В новом году ты наконец разберёшься в одном сложном вопросе — и это принесёт облегчение",
+  "Тебе попадётся человек, который скажет нужные слова именно тогда, когда это важно",
+  "В новом году твоя идея окажется лучше, чем ты думал",
+  "В новом году ты получишь неожиданный комплимент за свою работу. Запомни его",
+  "Ты станешь для кого-то примером, даже не подозревая об этом",
+  "Звёзды обещают: в новом году ты хотя бы раз выйдешь из зоны комфорта — и не пожалеешь",
+  "Тебе улыбнётся удача в день, когда особенно нужна поддержка. Это не случайность",
+  "В новом году ты найдёшь единомышленника там, где не ожидал",
+  "Тебе попадётся задача, которая окажется интереснее, чем казалась сначала.",
+  "В новом году ты наконец выспишься (хотя бы один раз — это уже чудо)",
+  "Тебя ждёт спонтанная встреча с человеком, с которым давно не виделся",
+  "Одна твоя инициатива в новом году приведёт к неожиданному предложению",
+  "В новом году ты найдёшь баланс между делами и отдыхом",
+  "В новом году твоя аккуратность в одном деле неожиданно принесёт большой результат",
+  "В новом году один твой маленький вклад в общее дело окажется заметнее, чем ты предполагал.",
+  "Тебя ждёт приятный сюрприз — неожиданный, но очень кстати.",
+  "В новом году ты наконец почувствуешь, что выбрал правильное направление",
+  "В новом году твоя команда станет чуть ближе, а общие дела — чуть легче."
+];
+
+/* ---------- Звук тряски шара (Web Audio API) ---------- */
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playShakeSound(duration = 0.8) {
+  const ctx = getAudio();
+  const now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 420;
+  filter.Q.value = 0.7;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.08, now + 0.08);
+  gain.gain.setValueAtTime(0.08, now + duration - 0.25);
+  gain.gain.linearRampToValueAtTime(0, now + duration);
+  const lfo = ctx.createOscillator();
+  lfo.type = 'sine';
+  lfo.frequency.value = 14;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 0.04;
+  lfo.connect(lfoGain).connect(gain.gain);
+  src.connect(filter).connect(gain).connect(ctx.destination);
+  src.start(now);
+  src.stop(now + duration + 0.05);
+  lfo.start(now);
+  lfo.stop(now + duration + 0.05);
+}
+
+/* ---------- Логика шара ---------- */
+const ballWrap  = document.getElementById('ballWrap');
+const ball      = document.getElementById('ball');
+const answerEl  = document.getElementById('answer');
+let busy = false;
+
+ball.addEventListener('click', () => {
+  if (busy) return;
+  busy = true;
+
+  // Вибро-отклик на мобильных (Android; iOS игнорирует)
+  if (navigator.vibrate) navigator.vibrate(30);
+
+  answerEl.textContent = '...';
+  answerEl.classList.remove('reveal');
+  ballWrap.classList.add('shake');
+  playShakeSound(0.8);
+
+  setTimeout(() => {
+    ballWrap.classList.remove('shake');
+    answerEl.textContent = predictions[Math.floor(Math.random() * predictions.length)];
+    // перезапуск анимации появления
+    answerEl.classList.remove('reveal');
+    void answerEl.offsetWidth;
+    answerEl.classList.add('reveal');
+    busy = false;
+  }, 800);
+});
+
+/* ---------- Метеоры ---------- */
+function spawnMeteor() {
+  const m = document.createElement('div');
+  m.className = 'meteor';
+  m.style.left = (15 + Math.random() * 70) + '%';
+  m.style.top = '-20px';
+  m.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+  document.body.appendChild(m);
+  setTimeout(() => m.remove(), 3600);
+}
+function scheduleMeteor() {
+  spawnMeteor();
+  setTimeout(scheduleMeteor, 3500 + Math.random() * 4000);
+}
+scheduleMeteor();
+</script>
+</body>
+</html>
